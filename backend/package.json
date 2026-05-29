@@ -7,7 +7,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node utils/seedData.js",
-    "create-admin": "node utils/createAdmin.js"
+    "create-admin": "node utils/createAdmin.js",
+    "postinstall": "npm rebuild sharp --ignore-scripts || true"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
@@ -27,8 +28,10 @@
     "multer": "^1.4.5-lts.1",
     "node-cron": "^3.0.3",
     "nodemailer": "^6.9.16",
-    "sharp": "^0.34.5",
     "socket.io": "^4.8.1"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.9"

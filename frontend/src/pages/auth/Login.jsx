@@ -200,7 +200,7 @@ export default function Login() {
 
           {isAdmin && (
             <p className="text-center text-xs text-gray-400 mt-4 font-mono">
-              Demo: admin@civiq.com / Admin@123456
+              Demo: admin@civiq.in / Admin@123
             </p>
           )}
           {!isAdmin && (

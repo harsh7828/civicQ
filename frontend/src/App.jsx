@@ -38,7 +38,7 @@ function AdminRoute({ children }) {
 
 function AdminLayout({ children }) {
   return (
-    <div className="flex min-h-screen bg-surface-page">
+    <div className="flex min-h-screen bg-surface-page dark:bg-gray-950">
       <Sidebar />
       <div className="flex-1 ml-16 lg:ml-60">
         <div className="p-4 lg:p-8">{children}</div>
@@ -49,7 +49,7 @@ function AdminLayout({ children }) {
 
 function CitizenLayout({ children }) {
   return (
-    <div className="min-h-screen bg-surface-page flex flex-col">
+    <div className="min-h-screen bg-surface-page dark:bg-gray-950 flex flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

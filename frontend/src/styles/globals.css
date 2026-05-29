@@ -27,6 +27,12 @@
     line-height: 1.6;
   }
 
+  .dark body,
+  body.dark {
+    background-color: #0A0D12;
+    color: #E2E8F0;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'DM Sans', system-ui, sans-serif;
     font-weight: 600;
@@ -55,7 +61,8 @@
   .btn-outline {
     @apply border border-gray-300 text-gray-700 font-medium px-5 py-2.5 rounded-lg
            hover:bg-gray-50 active:scale-[0.97] transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:ring-offset-2;
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:ring-offset-2
+           dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800;
   }
 
   .btn-danger {
@@ -66,23 +73,29 @@
 
   .card {
     @apply bg-white border border-surface-border rounded-xl p-6 shadow-card
-           hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200;
+           hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200
+           dark:bg-gray-800 dark:border-gray-700 dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-gray-900/30;
   }
 
   .card-static {
-    @apply bg-white border border-surface-border rounded-xl p-6 shadow-card;
+    @apply bg-white border border-surface-border rounded-xl p-6 shadow-card
+           dark:bg-gray-800 dark:border-gray-700 dark:shadow-none;
   }
 
   .input-field {
     @apply w-full h-10 px-3 border border-gray-300 rounded-lg text-sm text-gray-800
            placeholder:text-gray-400 transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400;
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400
+           dark:bg-gray-750 dark:border-gray-600 dark:text-gray-200 dark:placeholder:text-gray-500
+           dark:focus:ring-primary-600 dark:focus:border-primary-500;
   }
 
   .textarea-field {
     @apply w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800
            placeholder:text-gray-400 resize-none transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400;
+           focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-400
+           dark:bg-gray-750 dark:border-gray-600 dark:text-gray-200 dark:placeholder:text-gray-500
+           dark:focus:ring-primary-600 dark:focus:border-primary-500;
   }
 
   .badge {
@@ -90,51 +103,51 @@
   }
 
   .status-pending {
-    @apply bg-warning-100 text-warning-600;
+    @apply bg-warning-100 text-warning-600 dark:bg-warning-500/20 dark:text-warning-400;
   }
 
   .status-assigned {
-    @apply bg-primary-100 text-primary-600;
+    @apply bg-primary-100 text-primary-600 dark:bg-primary-500/20 dark:text-primary-300;
   }
 
   .status-in-progress {
-    @apply bg-accent-100 text-accent-700;
+    @apply bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-400;
   }
 
   .status-resolved {
-    @apply bg-success-100 text-success-600;
+    @apply bg-success-100 text-success-600 dark:bg-success-500/20 dark:text-success-400;
   }
 
   .status-verified {
-    @apply bg-success-100 text-success-700;
+    @apply bg-success-100 text-success-700 dark:bg-success-500/20 dark:text-success-400;
   }
 
   .status-rejected {
-    @apply bg-danger-100 text-danger-600;
+    @apply bg-danger-100 text-danger-600 dark:bg-danger-500/20 dark:text-danger-400;
   }
 
   .status-escalated {
-    @apply bg-danger-100 text-danger-700;
+    @apply bg-danger-100 text-danger-700 dark:bg-danger-500/20 dark:text-danger-400;
   }
 
   .severity-low {
-    @apply bg-gray-100 text-gray-600;
+    @apply bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400;
   }
 
   .severity-medium {
-    @apply bg-warning-100 text-warning-600;
+    @apply bg-warning-100 text-warning-600 dark:bg-warning-500/20 dark:text-warning-400;
   }
 
   .severity-high {
-    @apply bg-accent-100 text-accent-700;
+    @apply bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-400;
   }
 
   .severity-critical {
-    @apply bg-danger-100 text-danger-700;
+    @apply bg-danger-100 text-danger-700 dark:bg-danger-500/20 dark:text-danger-400;
   }
 
   .skeleton {
-    @apply animate-pulse bg-gray-200 rounded;
+    @apply animate-pulse bg-gray-200 rounded dark:bg-gray-700;
   }
 
   .page-container {
@@ -142,11 +155,11 @@
   }
 
   .section-title {
-    @apply text-2xl font-display font-semibold text-gray-900;
+    @apply text-2xl font-display font-semibold text-gray-900 dark:text-white;
   }
 
   .section-subtitle {
-    @apply text-sm text-gray-500 mt-1;
+    @apply text-sm text-gray-500 mt-1 dark:text-gray-400;
   }
 }
 
@@ -156,14 +169,26 @@
   }
 
   .glass {
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     background: rgba(255, 255, 255, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.3);
   }
 
+  .dark .glass {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background: rgba(30, 37, 48, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: #CBD5E0 transparent;
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: #4A5568 transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -178,6 +203,24 @@
     background-color: #CBD5E0;
     border-radius: 3px;
   }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #4A5568;
+  }
+
+  /* Dark mode bg shades */
+  .bg-gray-750 {
+    background-color: #1E2430;
+  }
+
+  .bg-surface-page {
+    background-color: #F4F7FB;
+  }
+
+  .dark .bg-surface-page,
+  .dark .bg-surface-dark-custom {
+    background-color: #0A0D12;
+  }
 }
 
 /* Leaflet overrides */
@@ -186,15 +229,22 @@
   border-radius: 12px;
 }
 
+.dark .leaflet-container {
+  filter: brightness(0.85);
+}
+
 .leaflet-popup-content-wrapper {
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.leaflet-popup-content {
-  margin: 12px 16px;
-  font-size: 14px;
-  line-height: 1.5;
+.dark .leaflet-popup-content-wrapper {
+  background: #1E2530;
+  color: #E2E8F0;
+}
+
+.dark .leaflet-popup-content {
+  color: #E2E8F0;
 }
 
 /* Recharts overrides */
@@ -202,6 +252,21 @@
   border-radius: 8px !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
   border: 1px solid #E2E8F0 !important;
+}
+
+.dark .recharts-default-tooltip {
+  background: #1E2530 !important;
+  border-color: #4A5568 !important;
+  color: #E2E8F0 !important;
+}
+
+.dark .recharts-text {
+  fill: #A0AEC0 !important;
+}
+
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke: #2D3748 !important;
 }
 
 /* Custom scrollbar for sidebar */

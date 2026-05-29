@@ -8,6 +8,13 @@ import { registerSW } from './utils/offlineStaging';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
+// Initialize dark mode from localStorage before first render
+const storedTheme = localStorage.getItem('civiq_theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+  document.documentElement.classList.add('dark');
+}
+
 // Register PWA service worker for offline support
 registerSW();
 

@@ -468,6 +468,12 @@ async function seedDatabase() {
     console.log(`   ✅ ${analyticsData.length} analytics records created`);
 
     console.log('\n🎉 Seed data created successfully!');
+
+    console.log('🏥 Computing ward health scores...');
+    const { updateAllWardScores } = require('../services/healthScoreService');
+    await updateAllWardScores('Bhopal');
+    console.log('   ✅ Ward health scores computed');
+
     console.log('\n📋 Login Credentials:');
     console.log('   Admin:   admin@civiq.in / Admin@123');
     console.log('   Citizen: rahul@example.com / Test@123');

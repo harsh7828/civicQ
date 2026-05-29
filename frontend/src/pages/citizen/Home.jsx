@@ -69,7 +69,7 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 bg-accent-500/10 border border-accent-500/20 rounded-full px-4 py-1.5 text-accent-300 text-sm font-medium mb-6">
-              <Award size={14} /> India&apos;s First AI-Powered Civic Platform
+              <Award size={14} /> India's First AI-Powered Civic Platform
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6 leading-tight max-w-3xl">
               Your city listens.<br />
@@ -127,20 +127,30 @@ export default function Home() {
             <h2 className="text-3xl font-display font-bold text-gray-900 mb-3">How CIVFIX Works</h2>
             <p className="text-gray-500 max-w-lg mx-auto">From reporting to verified resolution — every step is tracked, transparent, and AI-powered.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-0 relative">
+            {/* Connector line — desktop only */}
+            <div className="hidden md:block absolute top-12 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent z-0" />
             {steps.map((step, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 * i }}
+                className="relative z-10 px-3"
               >
                 <Card delay={0.15 * i} className="text-center relative">
+                  {/* Step number connector dot */}
+                  <div
+                    className="hidden md:flex absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full border-2 border-white items-center justify-center text-white text-xs font-bold shadow-md"
+                    style={{ backgroundColor: step.color }}
+                  >
+                    {i + 1}
+                  </div>
                   <div className="absolute top-4 right-4 text-4xl font-display font-bold text-gray-100">
                     {String(i + 1).padStart(2, '0')}
                   </div>
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 mt-2"
                     style={{ backgroundColor: step.color + '15', color: step.color }}
                   >
                     <step.icon size={26} />

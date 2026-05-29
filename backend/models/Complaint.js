@@ -199,8 +199,9 @@ complaintSchema.pre('save', async function (next) {
       now.getFullYear().toString() +
       String(now.getMonth() + 1).padStart(2, '0') +
       String(now.getDate()).padStart(2, '0');
-    const count = await mongoose.model('Complaint').countDocuments();
-    this.complaintId = `CQ-${dateStr}-${String(count + 1).padStart(4, '0')}`;
+    const random = Math.random().toString(36).substr(2, 5).toUpperCase();
+    const timestamp = Date.now().toString(36).substr(-3).toUpperCase();
+    this.complaintId = `CQ-${dateStr}-${random}${timestamp}`;
   }
   next();
 });
