@@ -3,8 +3,7 @@
 > India's first civic platform where AI doesn't just receive complaints — it verifies they're actually fixed.
 
 ## Live Demo
-- **Citizen Portal:** https://civfix.vercel.app
-- **Admin Dashboard:** https://civfix.vercel.app/admin
+
 
 ## Demo Credentials
 | Role | Email | Password |
