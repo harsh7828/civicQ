@@ -25,9 +25,9 @@
 
 ## Tech Stack
 - **Frontend:** React 18, Vite, Tailwind CSS, Framer Motion, Leaflet.js
-- **Backend:** Node.js, Express.js, MongoDB, Socket.IO
+- **Backend:** Node.js, Express.js, Socket.IO
 - **AI:** Google Gemini Vision API
-- **Storage:** Cloudinary
+- **Storage:** Cloudinary, MongoDB
 - **Deploy:** Vercel (frontend) + Render (backend)
 
 ## Quick Start
